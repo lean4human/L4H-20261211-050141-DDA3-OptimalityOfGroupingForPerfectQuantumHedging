@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-050141-DDA3-OptimalityOfGroupingForPerfectQuantumHedging",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Alice prepares $n$ independent copies of the two-qubit state with vector\n$$\nu_\\alpha=\\alpha\\lvert 00\\rangle+\\sqrt{1-\\alpha^2}\\,\\lvert 11\\rangle.\n$$\nShe sends the first qubit of each pair to Bob and keeps the second. Bob applies a joint quantum channel to the received qubits and returns the outputs. Alice measures each returned qubit together with its retained partner using $\\{P_{0,\\theta},P_{1,\\theta}\\}$, where\n$$\nv_\\theta=\\cos\\theta\\,\\lvert 00\\rangle+\\sin\\theta\\,\\lvert 11\\rangle,\\qquad\nP_{1,\\theta}=v_\\theta v_\\theta^*,\\qquad\nP_{0,\\theta}=I-P_{1,\\theta}.\n$$\nThe outcome for $P_{1,\\theta}$ counts as one win.\n\nFor every allowed choice of $n,k,\\alpha,\\theta$, does a joint channel that guarantees at least $k$ wins with probability one exist exactly when there is a partition into $k$ groups such that each group, played separately with the same $\\alpha$ and $\\theta$, admits a channel that guarantees at least one win with probability one?",
+          "title": "Are grouping strategies optimal for perfect quantum hedging?",
+          "value": "Determine whether joint play can guarantee the required number of wins for any parameter choice beyond those covered by playing disjoint groups separately."
+        },
+        "zh": {
+          "statement": "Alice 独立制备 $n$ 份双量子比特态，其状态向量为\n$$\nu_\\alpha=\\alpha\\lvert 00\\rangle+\\sqrt{1-\\alpha^2}\\,\\lvert 11\\rangle.\n$$\n她把每对中的第一个量子比特交给 Bob，并保留第二个。Bob 对收到的全部量子比特施加联合量子信道，再将输出交还给 Alice。Alice 对每个返回的量子比特及其配对的保留比特施加测量 $\\{P_{0,\\theta},P_{1,\\theta}\\}$，其中\n$$\nv_\\theta=\\cos\\theta\\,\\lvert 00\\rangle+\\sin\\theta\\,\\lvert 11\\rangle,\\qquad\nP_{1,\\theta}=v_\\theta v_\\theta^*,\\qquad\nP_{0,\\theta}=I-P_{1,\\theta}.\n$$\n与 $P_{1,\\theta}$ 对应的测量结果计为赢一局。\n\n对任意满足条件的 $n,k,\\alpha,\\theta$，存在以概率一保证至少赢 $k$ 局的联合信道，是否等价于存在一种将各局划分为 $k$ 组的方式，使每组在相同的 $\\alpha$ 和 $\\theta$ 下单独进行时，都有一个以概率一保证至少赢一局的信道？",
+          "title": "分组策略能否覆盖所有可实现完美量子对冲的参数？",
+          "value": "确定联合信道能否在分组策略覆盖范围之外的参数下保证所要求的获胜局数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Srinivasan Arunachalam",
+          "Abel Molina",
+          "Vincent Russo"
+        ],
+        "locator": "Section Five, Discussion, third paragraph on printed and PDF page fourteen, from the proposed division into smaller groups through the question of whether its parameter range is optimal. Section Three, printed and PDF page five, equations one through four, defining the shared state, measurement and joint channel for parallel play.",
+        "path": "README.md",
+        "prior_credit": "Arunachalam, Molina and Russo characterize when Bob can guarantee at least one win on the angle domain of Theorem Two. In the discussion they explain how to guarantee one win per group and ask whether the strategy covers every parameter choice that permits the same total number of certain wins.",
+        "revision": "7e5f50e1b710f13a9701106e61dd7a33445baca8",
+        "sha256": "a67211d00b463afa53f9ed0264db2fd5b57374cad4cd76484f22aa45b7834790"
+      },
+      "state": "preparing",
+      "target_digest": "89225516e39735df77a2b95ebb4a3becf0e9bab99e275b91df4cd2541a5332f9"
+    }
+  }
 }
