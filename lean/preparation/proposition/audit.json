@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality at half the repetitions is included. The amplitude endpoint one and the angle zero are included. The amplitude zero and the angle two pi are excluded as in the game definition.",
+      "clause": "parameter-domain",
+      "conclusion": "Each admissible parameter tuple is subject to the same equivalence of joint certainty and per-block certainty.",
+      "definitions": "The two natural numbers are the number of repetitions and the minimum number of wins. The real parameters respectively set the initial amplitude and the angle of the win projection.",
+      "dependencies": "The numeric domains come from the third paragraph of Section Five and the amplitude and angle endpoints in equations one and two of Section Three.",
+      "hypotheses": "The assumptions are that the threshold exceeds one, twice the threshold is at most the number of games, the initial amplitude is strictly positive and at most one, and the angle is in the half-open interval from zero to two pi.",
+      "nonvacuity": "Four repetitions with a threshold of two, amplitude one and angle zero satisfy all domain assumptions simultaneously.",
+      "quantifiers": "The target takes every pair of natural numbers and every pair of real parameters satisfying the stated implications. All channel and partition choices are made after those parameters are fixed.",
+      "scope_and_credit": "The authors posit a separate strict-majority conjecture in the preceding sentence. The registered domain is the at-most-half range of their grouping question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At amplitude one the one-one coefficient vanishes, and the state is still normalized. The game indexes all basis pairs, including entries with zero amplitude.",
+      "clause": "shared-state",
+      "conclusion": "The product of amplitudes gives the coefficient of the regrouped tensor product of the pair vectors. The outer product at line twenty-six is its initial density matrix.",
+      "definitions": "SharedAmp assigns the amplitude to the zero-zero pair, the nonnegative square root of one minus its square to the one-one pair, and zero to off-diagonal pairs. SharedVec multiplies these entries across copies.",
+      "dependencies": "Equations one and three specify the pairs and their repeated registers. Equation five explicitly supplies the product of the initial density matrices in the order used by the parallel experiment.",
+      "hypotheses": "Alice prepares identical independent copies with the same real amplitude. Its stated range makes the square root real and the pair state normalized.",
+      "nonvacuity": "At amplitude one the all-zero pair of words has unit amplitude, and at an interior amplitude both equal-bit pair coefficients can be nonzero.",
+      "quantifiers": "For each admissible tuple, the shared vector runs over every pair of binary words of length equal to the number of repetitions, with one factor for every game index.",
+      "scope_and_credit": "Arunachalam, Molina and Russo specify this parameterized initial state in Section Three. The first word collects Bob’s received registers, and the second collects Alice’s retained registers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At angle zero the win projector selects the zero-zero basis state. A negative sine or cosine at an allowed angle remains a signed component of the vector.",
+      "clause": "local-measurement",
+      "conclusion": "Outcome one is exactly the rank-one win projector and outcome zero is its full orthogonal complement. A local outcome one contributes one win.",
+      "definitions": "WinVec sets off-diagonal pair coordinates to zero and gives cosine and sine to the zero-zero and one-one coordinates. WinProj forms the complex outer product using pointwise conjugation.",
+      "dependencies": "Equation two gives both projectors and their win and loss labels. The text after equation four applies the two-outcome measurement to each returned pair.",
+      "hypotheses": "The two inputs to each measurement are Bob’s returned bit and Alice’s retained partner. The cosine and sine at the allowed real angle make the win vector a unit vector.",
+      "nonvacuity": "Both measurement operators are meaningful even if the chosen initial state and channel give an outcome probability of zero.",
+      "quantifiers": "The target uses the same angle in the two-outcome projective measurement for every repetition. Both outcomes are defined for all two-bit row and column indices.",
+      "scope_and_credit": "The measurement is the original two-qubit game of Section Three, with the full angle domain from its definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty Kraus family has zero sum and cannot satisfy the identity condition on the nonempty word space. A single identity operator gives an admissible channel.",
+      "clause": "joint-channel",
+      "conclusion": "The quantified operators describe precisely a permitted joint channel, with the state of both registers computed before the threshold measurement.",
+      "definitions": "The sum of adjoint times Kraus operator equals the identity. Each lifted operator tensors the Bob operator with identity on Alice’s word. Acting on the initial density matrix and summing yields the joint output.",
+      "dependencies": "The channel definition on page four and the tensor-register inputs and outputs in equation four fix the channel scope. Equation five places the identity on the retained registers.",
+      "hypotheses": "Bob takes the full input word to an output of the same qubit dimension. Finite dimension allows every completely positive trace-preserving map on those registers to be represented by such a finite family.",
+      "nonvacuity": "The word space contains the all-zero word for every size used here, and the one-element family containing the identity satisfies trace preservation.",
+      "quantifiers": "At each allowed tuple the existential family ranges over all finite numbers of Kraus operators and all complex matrices on Bob’s word space of that size.",
+      "scope_and_credit": "This is the always-answer model of Section Three. The tensor identity is on Alice’s register and imposes no separation between Bob’s input qubits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Words with exactly the threshold and words with more wins are both included. At threshold one only the all-loss word is omitted.",
+      "clause": "certain-threshold",
+      "conclusion": "Trace equal to one asserts certainty of reaching or exceeding the threshold. The same definition with threshold one is used in each group.",
+      "definitions": "Each word selects one projector per game and multiplies their entries to form the regrouped tensor projector. The sum represents the event and trace against the output density gives its probability.",
+      "dependencies": "The measurement rule after equation four gives the outcome words, and the Born calculation in equation five gives the probability of the all-loss word as the threshold-one complement.",
+      "hypotheses": "All local measurements are those of the repeated game, and the output is supplied by a trace-preserving channel on Bob’s qubits.",
+      "nonvacuity": "There are admissible outcome words because the threshold is at most the number of repetitions. The all-win word is included for every allowed threshold.",
+      "quantifiers": "For each threshold and admissible parameter tuple, the event sums over all length-matched binary outcome words with at least the required number of ones.",
+      "scope_and_credit": "Section Five asks for certainty of at least the required number of wins. This event uses the standard projective measurement for the two-qubit game.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton groups are permitted and require certain single-game success. Equal block sizes are allowed, and neither equality of sizes nor divisibility is required.",
+      "clause": "partition-and-block-guarantees",
+      "conclusion": "Every block is nonempty and can guarantee at least one win when played separately. The total size represents a partition covering the full set of repetitions.",
+      "definitions": "The block-size function has one natural value per block, all positive and summing to the number of repetitions. Identical games allow disjoint consecutive blocks with any such sizes.",
+      "dependencies": "The grouping construction appears immediately before the open question on page fourteen. Each block uses the same model of Section Three with its own size and threshold one.",
+      "hypotheses": "A block uses only its received registers and the same amplitude and angle as the full game. A permutation of repetitions exchanges arbitrary labelled blocks with consecutive ones.",
+      "nonvacuity": "At four repetitions and a threshold of two there is a partition into two groups of size two. At amplitude one and angle zero, identity channels give each group certain success.",
+      "quantifiers": "For each tuple there exists a single size for each of exactly the threshold number of blocks. Every block then has its own existential channel for the one-win event.",
+      "scope_and_credit": "The three authors propose division into smaller groups and securing one win per group. The Lean size encoding supplies an explicit form of their grouping construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The half-threshold equality is part of the equivalence. The strict-majority range is the separate conjecture explicitly discussed immediately before this question.",
+      "clause": "grouping-optimality",
+      "conclusion": "A tensor product of successful block channels gives joint certainty. The reverse implication asks whether every parameter tuple allowing joint certainty also allows a successful grouping.",
+      "definitions": "The left side is the full repeated game with the stated threshold. The right side consists of positive group sizes totaling all repetitions, with the same certainty predicate at threshold one.",
+      "dependencies": "Section Five states the grouping construction and asks whether its parameter range is optimal. Theorem Two in Section Three characterizes one-win certainty over its stated trigonometric domain.",
+      "hypotheses": "Both sides refer to the same initial-state and measurement parameters and to the same count of desired certain wins. Each channel preserves trace.",
+      "nonvacuity": "At amplitude one and angle zero both sides hold with identity channels. At amplitude one and angle pi over two the retained zero bit makes a win impossible, leaving both sides false.",
+      "quantifiers": "The equivalence is tested separately for all admissible counts, amplitudes and angles. Its two sides existentially choose a joint channel and a suitable partition with one channel per group.",
+      "scope_and_credit": "The open optimality question is explicitly posed by Arunachalam, Molina and Russo on page fourteen. Their grouping construction supplies the sufficient direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee8628abe15990968e7e2ebcc6b8ca2e3ce8b3d99db14ad6498af361357d96b1",
+  "repository": "lean4human/L4H-20261211-050141-DDA3-OptimalityOfGroupingForPerfectQuantumHedging",
+  "reviewer_operation": "site-review-NL2yIgjj4aFoSi1nwxPw1c7lueI6soMoYi-OuYwW-dE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The third paragraph on page fourteen singles out the grouping strategy and explicitly asks whether its range of certain wins is optimal. The audit follows the game definition on page five and the probability calculation on page six through the two sides of the frozen equivalence. It covers all parameter bounds, the shared tensor state, both outcomes, the unrestricted joint channel, the at-least-threshold event and the positive groups of total size equal to the repetition count.",
+  "source_digest": "a67211d00b463afa53f9ed0264db2fd5b57374cad4cd76484f22aa45b7834790",
+  "target_id": "proposition"
+}

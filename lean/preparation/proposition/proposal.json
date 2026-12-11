@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,k\\in\\mathbb{N}$ satisfy $1<k$ and $2k\\le n$, and let $0<\\alpha\\le 1$ and $0\\le\\theta<2\\pi$.",
+      "id": "parameter-domain",
+      "lean_fragment": "  ∀ (n k : ℕ), 1 < k → 2 * k ≤ n → ∀ (α θ : ℝ),\n    0 < α → α ≤ 1 → 0 ≤ θ → θ < 2 * Real.pi →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Alice prepares $n$ independent copies of the two-qubit state with vector\n$$\nu_\\alpha=\\alpha\\lvert 00\\rangle+\\sqrt{1-\\alpha^2}\\,\\lvert 11\\rangle.\n$$",
+      "id": "shared-state",
+      "lean_fragment": "      let Word := Fin n → Fin 2\n      let Joint := Word × Word\n      let sharedAmp (x z : Fin 2) : ℂ :=\n        if x = z then (if x = 0 then (α : ℂ) else (Real.sqrt (1 - α ^ 2) : ℂ)) else 0\n      let sharedVec (p : Joint) : ℂ :=\n        Finset.univ.prod (fun i => sharedAmp (p.1 i) (p.2 i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Alice measures each returned qubit together with its retained partner using $\\{P_{0,\\theta},P_{1,\\theta}\\}$, where\n$$\nv_\\theta=\\cos\\theta\\,\\lvert 00\\rangle+\\sin\\theta\\,\\lvert 11\\rangle,\\qquad\nP_{1,\\theta}=v_\\theta v_\\theta^*,\\qquad\nP_{0,\\theta}=I-P_{1,\\theta}.\n$$\nThe outcome for $P_{1,\\theta}$ counts as one win.",
+      "id": "local-measurement",
+      "lean_fragment": "      let winVec (p : Fin 2 × Fin 2) : ℂ :=\n        if p.1 = p.2 then\n          (if p.1 = 0 then (Real.cos θ : ℂ) else (Real.sin θ : ℂ))\n        else 0\n      let winProj := Matrix.vecMulVec winVec (star winVec)\n      let outcomeProj (b : Fin 2) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n        if b = 1 then winProj else 1 - winProj",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bob may use any completely positive, trace-preserving map from the received register to an output register of the same size.",
+      "id": "joint-channel",
+      "lean_fragment": "      let ρ := Matrix.vecMulVec sharedVec (star sharedVec)\n      ∃ (m : ℕ) (K : Fin m → Matrix Word Word ℂ),\n          let L (l : Fin m) := Matrix.kronecker (K l) (1 : Matrix Word Word ℂ)\n          (Finset.univ.sum (fun l : Fin m => Matrix.conjTranspose (K l) * K l)) = 1 ∧\n            Matrix.trace\n              (winsAtLeast * Finset.univ.sum (fun l : Fin m =>\n                L l * ρ * Matrix.conjTranspose (L l))) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a joint channel that guarantees at least $k$ wins with probability one",
+      "id": "certain-threshold",
+      "lean_fragment": "      let winsAtLeast : Matrix Joint Joint ℂ :=\n        (Finset.univ.filter (fun a : Word =>\n          k ≤ (Finset.univ.filter (fun i : Fin n => a i = 1)).card)).sum\n          (fun a => Matrix.of (fun p q : Joint =>\n            Finset.univ.prod (fun i =>\n              outcomeProj (a i) (p.1 i, p.2 i) (q.1 i, q.2 i))))\n      let ρ := Matrix.vecMulVec sharedVec (star sharedVec)\n      ∃ (m : ℕ) (K : Fin m → Matrix Word Word ℂ),\n          let L (l : Fin m) := Matrix.kronecker (K l) (1 : Matrix Word Word ℂ)\n          (Finset.univ.sum (fun l : Fin m => Matrix.conjTranspose (K l) * K l)) = 1 ∧\n            Matrix.trace\n              (winsAtLeast * Finset.univ.sum (fun l : Fin m =>\n                L l * ρ * Matrix.conjTranspose (L l))) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The grouping may depend on the parameters. Its groups are nonempty and disjoint and cover all $n$ repetitions. Each group uses a channel acting on the received qubits of that group.",
+      "id": "partition-and-block-guarantees",
+      "lean_fragment": "      ∃ blockSize : Fin k → ℕ,\n        Finset.univ.sum blockSize = n ∧\n          ∀ i : Fin k, 0 < blockSize i ∧ CanGuarantee (blockSize i) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every allowed choice of $n,k,\\alpha,\\theta$, does a joint channel that guarantees at least $k$ wins with probability one exist exactly when there is a partition into $k$ groups such that each group, played separately with the same $\\alpha$ and $\\theta$, admits a channel that guarantees at least one win with probability one?",
+      "id": "grouping-optimality",
+      "lean_fragment": "    CanGuarantee n k ↔\n      ∃ blockSize : Fin k → ℕ,\n        Finset.univ.sum blockSize = n ∧\n          ∀ i : Fin k, 0 < blockSize i ∧ CanGuarantee (blockSize i) 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7e5f50e1b710f13a9701106e61dd7a33445baca8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states equality of those parameter ranges for thresholds above one and at most half the repetitions. It encodes arbitrary joint channels on Bob’s qubits and tests certainty by the probability of reaching the threshold.",
+      "credit": "Srinivasan Arunachalam, Abel Molina and Vincent Russo define the repeated game in Section Three and ask whether the grouping range is optimal in the third paragraph of Section Five. Their construction guarantees the requested total when each group can secure one win.",
+      "motivation": "Joint quantum channels can correlate the outcomes of parallel games. This question asks whether grouping the repetitions and securing one win in each group captures every parameter choice that permits the same number of certain wins.",
+      "statement": "Alice prepares $n$ independent copies of the two-qubit state with vector\n$$\nu_\\alpha=\\alpha\\lvert 00\\rangle+\\sqrt{1-\\alpha^2}\\,\\lvert 11\\rangle.\n$$\nShe sends the first qubit of each pair to Bob and keeps the second. Bob applies a joint quantum channel to the received qubits and returns the outputs. Alice measures each returned qubit together with its retained partner using $\\{P_{0,\\theta},P_{1,\\theta}\\}$, where\n$$\nv_\\theta=\\cos\\theta\\,\\lvert 00\\rangle+\\sin\\theta\\,\\lvert 11\\rangle,\\qquad\nP_{1,\\theta}=v_\\theta v_\\theta^*,\\qquad\nP_{0,\\theta}=I-P_{1,\\theta}.\n$$\nThe outcome for $P_{1,\\theta}$ counts as one win.\n\nFor every allowed choice of $n,k,\\alpha,\\theta$, does a joint channel that guarantees at least $k$ wins with probability one exist exactly when there is a partition into $k$ groups such that each group, played separately with the same $\\alpha$ and $\\theta$, admits a channel that guarantees at least one win with probability one?",
+      "title": "Are grouping strategies optimal for perfect quantum hedging?"
+    },
+    "zh": {
+      "contribution": "Lean 命题在所求胜局数大于一且至多为总局数一半的范围内，刻画这两类策略的必胜参数是否相同。它允许 Bob 在收到的量子比特上使用任意联合量子信道，并以达到胜局阈值的概率等于一刻画必胜。",
+      "credit": "斯里尼瓦桑·阿鲁纳查拉姆、阿韦尔·莫利纳和文森特·鲁索在第三节定义并行博弈，并在第五节第三段询问分组策略的必胜参数范围是否最优。他们给出的分组构造在每组可保证一胜时能保证所求的总胜局数。",
+      "motivation": "联合量子信道可以使并行博弈的结果相关。原问题询问，把重复局分组并在每组确保一胜，能否覆盖所有允许联合信道保证同样胜局数的参数。",
+      "statement": "Alice 独立制备 $n$ 份双量子比特态，其状态向量为\n$$\nu_\\alpha=\\alpha\\lvert 00\\rangle+\\sqrt{1-\\alpha^2}\\,\\lvert 11\\rangle.\n$$\n她把每对中的第一个量子比特交给 Bob，并保留第二个。Bob 对收到的全部量子比特施加联合量子信道，再将输出交还给 Alice。Alice 对每个返回的量子比特及其配对的保留比特施加测量 $\\{P_{0,\\theta},P_{1,\\theta}\\}$，其中\n$$\nv_\\theta=\\cos\\theta\\,\\lvert 00\\rangle+\\sin\\theta\\,\\lvert 11\\rangle,\\qquad\nP_{1,\\theta}=v_\\theta v_\\theta^*,\\qquad\nP_{0,\\theta}=I-P_{1,\\theta}.\n$$\n与 $P_{1,\\theta}$ 对应的测量结果计为赢一局。\n\n对任意满足条件的 $n,k,\\alpha,\\theta$，存在以概率一保证至少赢 $k$ 局的联合信道，是否等价于存在一种将各局划分为 $k$ 组的方式，使每组在相同的 $\\alpha$ 和 $\\theta$ 下单独进行时，都有一个以概率一保证至少赢一局的信道？",
+      "title": "分组策略能否覆盖所有可实现完美量子对冲的参数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-050141-DDA3-OptimalityOfGroupingForPerfectQuantumHedging",
+  "review_scope": {
+    "boundary_cases": "The first threshold is two, and equality with half the repetitions is allowed. The amplitude can equal one and the angle can equal zero. Groups of one game satisfy the definition if they admit certain success.",
+    "correspondence": {
+      "conclusion": "For each allowed tuple, certain threshold success by a joint channel is equivalent to a partition into as many nonempty groups as the threshold, each separately admitting a channel that ensures one or more wins.",
+      "correspondence": "The joint and block instances use the same probability-one predicate. Tensoring block channels gives the grouping-to-joint implication. The joint-to-grouping implication is exactly the claimed optimality of the grouping parameter range.",
+      "definitions": "Use the repeated two-qubit game of Section Three, the original binary win projectors, and arbitrary finite-dimensional channels on Bob’s received qubits. An ordered list of positive block sizes encodes the grouping.",
+      "hypotheses": "The threshold is a natural number above one and at most half the repetitions. The state amplitude is a positive real at most one. The real measurement angle is at least zero and strictly below two pi.",
+      "reviewer": "site-review-NL2yIgjj4aFoSi1nwxPw1c7lueI6soMoYi-OuYwW-dE",
+      "scope": "The target captures the independently posed grouping question. The surrounding discussion also asks for a broader characterization of all perfect strategies and separately states the strict-majority conjecture.",
+      "source_statement": "The fifth arXiv version of Quantum hedging in two-round prover-verifier interactions poses the optimality of the grouping parameter range in the third paragraph of Section Five, following its construction for thresholds at most half the repetitions."
+    },
+    "dependencies": "Section Three equations one through five identify the state, repeated registers, channel and measurement probability. Theorem Two treats the threshold-one case on its stated angle domain. The registered Lean proposition is self-contained with Mathlib.",
+    "domains": "Natural counts index binary-word spaces and finite block lists. Complex matrices describe finite Kraus maps and the measurement. The amplitude and angle are real, as in the game definition.",
+    "nonvacuity": "The allowed tuple of four repetitions, threshold two, unit amplitude and zero angle has certain success on both sides. Changing that angle to pi over two makes a win impossible because the retained qubit remains zero.",
+    "preparer": "site-publication-7e5f50e1b710f13a9701106e61dd7a33445baca8",
+    "reviewer": "site-review-NL2yIgjj4aFoSi1nwxPw1c7lueI6soMoYi-OuYwW-dE",
+    "source_sha256": "a67211d00b463afa53f9ed0264db2fd5b57374cad4cd76484f22aa45b7834790",
+    "target_digest": "89225516e39735df77a2b95ebb4a3becf0e9bab99e275b91df4cd2541a5332f9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Srinivasan Arunachalam",
+      "Abel Molina",
+      "Vincent Russo"
+    ],
+    "locator": "Section Five, Discussion, third paragraph on printed and PDF page fourteen, from the proposed division into smaller groups through the question of whether its parameter range is optimal. Section Three, printed and PDF page five, equations one through four, defining the shared state, measurement and joint channel for parallel play.",
+    "path": "README.md",
+    "prior_credit": "Arunachalam, Molina and Russo characterize when Bob can guarantee at least one win on the angle domain of Theorem Two. In the discussion they explain how to guarantee one win per group and ask whether the strategy covers every parameter choice that permits the same total number of certain wins.",
+    "revision": "7e5f50e1b710f13a9701106e61dd7a33445baca8",
+    "sha256": "a67211d00b463afa53f9ed0264db2fd5b57374cad4cd76484f22aa45b7834790"
+  },
+  "source_digest": "a67211d00b463afa53f9ed0264db2fd5b57374cad4cd76484f22aa45b7834790",
+  "sources": {
+    "README.md": {
+      "sha256": "a67211d00b463afa53f9ed0264db2fd5b57374cad4cd76484f22aa45b7834790"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 1 < k → 2 * k ≤ n → ∀ (α θ : ℝ),\n    0 < α → α ≤ 1 → 0 ≤ θ → θ < 2 * Real.pi →\n    let CanGuarantee (n k : ℕ) : Prop :=\n      let Word := Fin n → Fin 2\n      let Joint := Word × Word\n      let sharedAmp (x z : Fin 2) : ℂ :=\n        if x = z then (if x = 0 then (α : ℂ) else (Real.sqrt (1 - α ^ 2) : ℂ)) else 0\n      let sharedVec (p : Joint) : ℂ :=\n        Finset.univ.prod (fun i => sharedAmp (p.1 i) (p.2 i))\n      let winVec (p : Fin 2 × Fin 2) : ℂ :=\n        if p.1 = p.2 then\n          (if p.1 = 0 then (Real.cos θ : ℂ) else (Real.sin θ : ℂ))\n        else 0\n      let winProj := Matrix.vecMulVec winVec (star winVec)\n      let outcomeProj (b : Fin 2) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=\n        if b = 1 then winProj else 1 - winProj\n      let winsAtLeast : Matrix Joint Joint ℂ :=\n        (Finset.univ.filter (fun a : Word =>\n          k ≤ (Finset.univ.filter (fun i : Fin n => a i = 1)).card)).sum\n          (fun a => Matrix.of (fun p q : Joint =>\n            Finset.univ.prod (fun i =>\n              outcomeProj (a i) (p.1 i, p.2 i) (q.1 i, q.2 i))))\n      let ρ := Matrix.vecMulVec sharedVec (star sharedVec)\n      ∃ (m : ℕ) (K : Fin m → Matrix Word Word ℂ),\n          let L (l : Fin m) := Matrix.kronecker (K l) (1 : Matrix Word Word ℂ)\n          (Finset.univ.sum (fun l : Fin m => Matrix.conjTranspose (K l) * K l)) = 1 ∧\n            Matrix.trace\n              (winsAtLeast * Finset.univ.sum (fun l : Fin m =>\n                L l * ρ * Matrix.conjTranspose (L l))) = 1\n    CanGuarantee n k ↔\n      ∃ blockSize : Fin k → ℕ,\n        Finset.univ.sum blockSize = n ∧\n          ∀ i : Fin k, 0 < blockSize i ∧ CanGuarantee (blockSize i) 1\n",
+    "state": "preparing",
+    "target_digest": "89225516e39735df77a2b95ebb4a3becf0e9bab99e275b91df4cd2541a5332f9"
+  },
+  "target_id": "proposition"
+}

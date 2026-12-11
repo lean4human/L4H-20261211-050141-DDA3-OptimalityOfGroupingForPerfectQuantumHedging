@@ -24,6 +24,30 @@
           "value": "确定联合信道能否在分组策略覆盖范围之外的参数下保证所要求的获胜局数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first threshold is two, and equality with half the repetitions is allowed. The amplitude can equal one and the angle can equal zero. Groups of one game satisfy the definition if they admit certain success.",
+        "correspondence": {
+          "conclusion": "For each allowed tuple, certain threshold success by a joint channel is equivalent to a partition into as many nonempty groups as the threshold, each separately admitting a channel that ensures one or more wins.",
+          "correspondence": "The joint and block instances use the same probability-one predicate. Tensoring block channels gives the grouping-to-joint implication. The joint-to-grouping implication is exactly the claimed optimality of the grouping parameter range.",
+          "definitions": "Use the repeated two-qubit game of Section Three, the original binary win projectors, and arbitrary finite-dimensional channels on Bob’s received qubits. An ordered list of positive block sizes encodes the grouping.",
+          "hypotheses": "The threshold is a natural number above one and at most half the repetitions. The state amplitude is a positive real at most one. The real measurement angle is at least zero and strictly below two pi.",
+          "reviewer": "site-review-NL2yIgjj4aFoSi1nwxPw1c7lueI6soMoYi-OuYwW-dE",
+          "scope": "The target captures the independently posed grouping question. The surrounding discussion also asks for a broader characterization of all perfect strategies and separately states the strict-majority conjecture.",
+          "source_statement": "The fifth arXiv version of Quantum hedging in two-round prover-verifier interactions poses the optimality of the grouping parameter range in the third paragraph of Section Five, following its construction for thresholds at most half the repetitions."
+        },
+        "dependencies": "Section Three equations one through five identify the state, repeated registers, channel and measurement probability. Theorem Two treats the threshold-one case on its stated angle domain. The registered Lean proposition is self-contained with Mathlib.",
+        "domains": "Natural counts index binary-word spaces and finite block lists. Complex matrices describe finite Kraus maps and the measurement. The amplitude and angle are real, as in the game definition.",
+        "evidence": {
+          "audit_sha256": "4bebf1ac540ddcd0a955fdcc5c12985e12c4e857a476e974f0b845d226e5dd6b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee8628abe15990968e7e2ebcc6b8ca2e3ce8b3d99db14ad6498af361357d96b1"
+        },
+        "nonvacuity": "The allowed tuple of four repetitions, threshold two, unit amplitude and zero angle has certain success on both sides. Changing that angle to pi over two makes a win impossible because the retained qubit remains zero.",
+        "preparer": "site-publication-7e5f50e1b710f13a9701106e61dd7a33445baca8",
+        "reviewer": "site-review-NL2yIgjj4aFoSi1nwxPw1c7lueI6soMoYi-OuYwW-dE",
+        "source_sha256": "a67211d00b463afa53f9ed0264db2fd5b57374cad4cd76484f22aa45b7834790",
+        "target_digest": "89225516e39735df77a2b95ebb4a3becf0e9bab99e275b91df4cd2541a5332f9"
+      },
       "source": {
         "authors": [
           "Srinivasan Arunachalam",
@@ -36,7 +60,7 @@
         "revision": "7e5f50e1b710f13a9701106e61dd7a33445baca8",
         "sha256": "a67211d00b463afa53f9ed0264db2fd5b57374cad4cd76484f22aa45b7834790"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "89225516e39735df77a2b95ebb4a3becf0e9bab99e275b91df4cd2541a5332f9"
     }
   }
